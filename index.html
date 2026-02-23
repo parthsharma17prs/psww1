@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Positiveway Solutions</title>
+    <meta name="description" content="Positiveway Solutions - Building modern digital ecosystems.">
+    <link rel="stylesheet" href="about.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Hero 3D Background with Dots */
+        .hero-section {
+            position: relative;
+            overflow: hidden;
+            background: #000;
+            perspective: 1000px;
+            z-index: 1;
+        }
+
+        .hero-3d-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .shape-3d {
+            position: absolute;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(5px);
+            animation: float3d 20s infinite alternate ease-in-out;
+            transform-style: preserve-3d;
+        }
+
+        .shape-1 {
+            width: 200px;
+            height: 200px;
+            top: 10%;
+            left: 10%;
+            border-radius: 20px;
+            animation-duration: 25s;
+            box-shadow: 0 0 50px rgba(255, 255, 255, 0.05) inset;
+        }
+
+        .shape-2 {
+            width: 300px;
+            height: 300px;
+            bottom: 10%;
+            right: 5%;
+            border-radius: 50%;
+            animation-duration: 30s;
+            border: 1px solid rgba(147, 51, 234, 0.3);
+        }
+
+        .shape-3 {
+            width: 150px;
+            height: 150px;
+            top: 40%;
+            right: 20%;
+            border-radius: 30px;
+            transform: rotate(45deg);
+            animation-duration: 20s;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .dots-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            animation: rotateDots 60s infinite linear;
+        }
+
+        .dot {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.8);
+            opacity: 0.6;
+            animation: pulseDot 4s infinite alternate ease-in-out;
+        }
+
+        @keyframes float3d {
+            0% {
+                transform: translateY(0) rotateX(0) rotateY(0);
+            }
+
+            100% {
+                transform: translateY(-100px) rotateX(180deg) rotateY(180deg);
+            }
+        }
+
+        @keyframes rotateDots {
+            0% {
+                transform: rotateY(0deg) rotateX(0deg);
+            }
+
+            100% {
+                transform: rotateY(360deg) rotateX(15deg);
+            }
+        }
+
+        @keyframes pulseDot {
+            0% {
+                opacity: 0.2;
+                transform: scale(0.8);
+            }
+
+            100% {
+                opacity: 0.8;
+                transform: scale(1.5);
+            }
+        }
+
+        .hero-title .title-main {
+            background: linear-gradient(to right, #ffffff, #888888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Prevent overlap by creating stacking context boundaries */
+        section {
+            position: relative;
+            z-index: 2;
+            background-color: #000;
+        }
+
+        /* Horizontal Scroll Section */
+        .horizontal-scroll-space {
+            height: 400vh;
+            background: #000;
+            position: relative;
+            z-index: 5;
+        }
+
+        .hz-sticky {
+            position: sticky;
+            top: 0;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: radial-gradient(circle at center, #111 0%, #000 100%);
+        }
+
+        .hz-header {
+            position: absolute;
+            top: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 700;
+            z-index: 10;
+            color: #fff;
+            text-align: center;
+            text-shadow: 0 5px 20px rgba(0, 0, 0, 0.8);
+        }
+
+        .hz-track {
+            display: flex;
+            gap: 4vw;
+            padding-left: 50vw;
+            padding-right: 50vw;
+            height: auto;
+            will-change: transform;
+            transition: transform 0.1s ease-out;
+            align-items: center;
+        }
+
+        .hz-item {
+            width: clamp(300px, 40vw, 500px);
+            height: clamp(400px, 60vh, 600px);
+            background: #111;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            flex-shrink: 0;
+            border-radius: 20px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            transform-origin: center bottom;
+        }
+
+        .hz-item:hover {
+            transform: translateY(-20px) scale(1.05);
+            border-color: rgba(255, 255, 255, 0.4);
+            z-index: 20;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 255, 255, 0.1) inset;
+        }
+
+        .hz-item img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.4;
+            transition: 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .hz-item:hover img {
+            opacity: 0.8;
+            transform: scale(1.1) rotate(2deg);
+            filter: contrast(120%) brightness(110%);
+        }
+
+        .hz-item-content {
+            position: relative;
+            z-index: 2;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 20%, transparent);
+            padding: 2rem;
+            margin: -2rem;
+            padding-top: 100px;
+            margin-top: auto;
+        }
+
+        .hz-item-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);
+        }
+
+        .hz-item-content p {
+            color: #ccc;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        /* 360 Degree Services Carousel */
+        .services-360-section {
+            padding: 150px 0;
+            background: #050505;
+            overflow: hidden;
+            perspective: 1500px;
+            z-index: 3;
+            position: relative;
+        }
+
+        .carousel-360-container {
+            width: 320px;
+            height: 420px;
+            margin: 120px auto;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotate360 25s infinite linear;
+        }
+
+        .carousel-360-container:hover {
+            animation-play-state: paused;
+        }
+
+        .carousel-card {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 10, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), inset 0 0 20px rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+            transition: 0.4s;
+        }
+
+        .carousel-card:hover {
+            border-color: rgba(147, 51, 234, 0.8);
+            box-shadow: 0 0 30px rgba(147, 51, 234, 0.4);
+        }
+
+        .carousel-card img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.4;
+            z-index: 0;
+            transition: 0.5s;
+        }
+
+        .carousel-card:hover img {
+            opacity: 0.6;
+            transform: scale(1.1);
+        }
+
+        .carousel-card-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 10%, transparent);
+            padding-top: 50px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .carousel-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .carousel-card p {
+            font-size: 0.95rem;
+            color: #bbb;
+        }
+
+        .c1 {
+            transform: rotateY(0deg) translateZ(350px);
+        }
+
+        .c2 {
+            transform: rotateY(60deg) translateZ(350px);
+        }
+
+        .c3 {
+            transform: rotateY(120deg) translateZ(350px);
+        }
+
+        .c4 {
+            transform: rotateY(180deg) translateZ(350px);
+        }
+
+        .c5 {
+            transform: rotateY(240deg) translateZ(350px);
+        }
+
+        .c6 {
+            transform: rotateY(300deg) translateZ(350px);
+        }
+
+        @keyframes rotate360 {
+            0% {
+                transform: rotateY(0deg);
+            }
+
+            100% {
+                transform: rotateY(360deg);
+            }
+        }
+
+        /* Upgraded Timeline */
+        .timeline-item-centered.active .timeline-dot-inner-centered {
+            background-color: var(--color-text);
+            border-color: var(--color-text);
+            box-shadow: 0 0 30px rgba(147, 51, 234, 0.8), 0 0 10px rgba(255, 255, 255, 0.8);
+        }
+
+        .timeline-item-centered:hover .timeline-dot-inner-centered {
+            transform: scale(1.2);
+        }
+
+        .timeline-content-side {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            transition: 0.4s;
+            position: relative;
+        }
+
+        .timeline-item-centered.active .timeline-content-side:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                Positiveway
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="about.html">About Us</a>
+                <a href="works.html">Works</a>
+                <a href="services.html">Services</a>
+                <a href="blog.html">Blogs</a>
+                <a href="templates.html">Templates</a>
+            </div>
+            <div class="nav-right">
+                <button class="theme-toggle" id="themeToggle">
+                    <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                </button>
+                <a href="contact.html" class="nav-cta">Let's Connect</a>
+            </div>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html" class="active">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="works.html">Works</a>
+        <a href="services.html">Services</a>
+        <a href="blog.html">Blogs</a>
+        <a href="templates.html">Templates</a>
+        <a href="contact.html" class="nav-cta">Let's Connect</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <!-- 3D Background with Dots -->
+        <div class="hero-3d-bg">
+            <div class="shape-3d shape-1"></div>
+            <div class="shape-3d shape-2"></div>
+            <div class="shape-3d shape-3"></div>
+            <div class="dots-container" id="dotsContainer"></div>
+        </div>
+
+        <div class="container hero-content">
+            <h1 class="hero-title" style="flex-direction: column; align-items: center; text-align: center;">
+                <span class="title-main">Positiveway</span>
+                <span class="title-italic">Solutions</span>
+            </h1>
+            <div class="hero-content" style="max-width: 900px;">
+                <p class="hero-description" style="font-size: 1.25rem;">
+                    <strong>Digital Excellence Starts Here.</strong> We combine immersive 3D visuals, scalable web
+                    platforms, intelligent automation, and secure digital foundations to elevate your brand.
+                </p>
+                <div class="cta-buttons" style="margin-top: 3rem;">
+                    <a href="works.html" class="cta-btn primary"
+                        style="display:inline-block; font-size: 1.1rem; padding: 1rem 3rem;">Explore Our Work</a>
+                    <a href="contact.html" class="cta-btn secondary"
+                        style="display:inline-block; margin-left:1rem; font-size: 1.1rem; padding: 1rem 3rem;">Start a
+                        Project</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Horizontal Scroll Section -->
+    <div class="horizontal-scroll-space" id="hzScrollSpace">
+        <div class="hz-sticky">
+            <h2 class="hz-header">Featured Projects</h2>
+            <div class="hz-track" id="hzTrack">
+                <div class="hz-item">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80"
+                        alt="Fintech Dashboard">
+                    <div class="hz-item-content">
+                        <h3>Fintech Dashboard</h3>
+                        <p>Modern scalable data visualization system built with react for maximum analytics performance.
+                        </p>
+                    </div>
+                </div>
+                <div class="hz-item">
+                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80"
+                        alt="AI Automation App">
+                    <div class="hz-item-content">
+                        <h3>AI Automation App</h3>
+                        <p>A smart platform that streamlines business processes, reducing manual workloads by over 70%.
+                        </p>
+                    </div>
+                </div>
+                <div class="hz-item">
+                    <img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=600&q=80"
+                        alt="E-Commerce Platform">
+                    <div class="hz-item-content">
+                        <h3>E-Commerce Platform</h3>
+                        <p>A high-conversion global shopping platform with seamless checkout micro-interactions.</p>
+                    </div>
+                </div>
+                <div class="hz-item">
+                    <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=600&q=80"
+                        alt="Brand Identity">
+                    <div class="hz-item-content">
+                        <h3>Brand Identity</h3>
+                        <p>Distinctive & memorable visual identities crafted for tech startups across Europe.</p>
+                    </div>
+                </div>
+                <div class="hz-item">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=600&q=80"
+                        alt="Cyber Security">
+                    <div class="hz-item-content">
+                        <h3>Cyber Security</h3>
+                        <p>Robust enterprise defense systems monitoring infrastructure 24/7 across the cloud.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 360 Degree Services Carousel -->
+    <section class="services-360-section">
+        <div class="container">
+            <h2 class="section-title">Service Agency Offerings</h2>
+            <p style="text-align: center; color: #999; margin-bottom: 3rem; font-size: 1.1rem;">Spinning into the future
+                of digital solutions. We provide everything you need to scale.</p>
+            <div class="carousel-360-container">
+                <div class="carousel-card c1">
+                    <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=400&q=80"
+                        alt="Web Dev">
+                    <div class="carousel-card-content">
+                        <h3>Web Dev</h3>
+                        <p>Building for scale using cutting edge frameworks.</p>
+                    </div>
+                </div>
+                <div class="carousel-card c2">
+                    <img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=400&q=80"
+                        alt="UI / UX">
+                    <div class="carousel-card-content">
+                        <h3>UI / UX</h3>
+                        <p>Designing with purpose and human psychology.</p>
+                    </div>
+                </div>
+                <div class="carousel-card c3">
+                    <img src="https://images.unsplash.com/photo-1620825937374-87fc7d6aaf8e?auto=format&fit=crop&w=400&q=80"
+                        alt="Cloud Solutions">
+                    <div class="carousel-card-content">
+                        <h3>Cloud Solutions</h3>
+                        <p>Securing and optimizing AWS & Azure infrastructure.</p>
+                    </div>
+                </div>
+                <div class="carousel-card c4">
+                    <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=400&q=80"
+                        alt="AI Integration">
+                    <div class="carousel-card-content">
+                        <h3>AI Integration</h3>
+                        <p>Smart automation via language models.</p>
+                    </div>
+                </div>
+                <div class="carousel-card c5">
+                    <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=400&q=80"
+                        alt="Mobile Apps">
+                    <div class="carousel-card-content">
+                        <h3>Mobile Apps</h3>
+                        <p>Native & cross-platform for iOS & Android.</p>
+                    </div>
+                </div>
+                <div class="carousel-card c6">
+                    <img src="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=400&q=80"
+                        alt="Cybersecurity">
+                    <div class="carousel-card-content">
+                        <h3>Cybersecurity</h3>
+                        <p>Protecting data arrays with zero-trust architecture.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upgraded Timeline Scroll Effect -->
+    <section class="values-section">
+        <div class="container-narrow">
+            <h2 class="section-title">Our Growth Journey</h2>
+        </div>
+        <div class="timeline-wrapper">
+            <div class="timeline-container">
+                <!-- Timeline Item 1 -->
+                <div class="timeline-item-centered left" data-index="0">
+                    <div class="timeline-content-side left-side">
+                        <h3 class="timeline-title-centered">Inception & Vision</h3>
+                        <p>We launched with a bold vision to rethink the agency model, prioritizing transparent design
+                            cycles and top-tier code quality over volume.</p>
+                    </div>
+                    <div class="timeline-center-column">
+                        <div class="timeline-line-horizontal"></div>
+                        <div class="timeline-dot-centered">
+                            <div class="timeline-dot-inner-centered"></div>
+                        </div>
+                    </div>
+                    <div class="timeline-content-side right-side"></div>
+                </div>
+                <!-- Timeline Item 2 -->
+                <div class="timeline-item-centered right" data-index="1">
+                    <div class="timeline-content-side left-side"></div>
+                    <div class="timeline-center-column">
+                        <div class="timeline-dot-centered">
+                            <div class="timeline-dot-inner-centered"></div>
+                        </div>
+                        <div class="timeline-line-horizontal"></div>
+                    </div>
+                    <div class="timeline-content-side right-side">
+                        <h3 class="timeline-title-centered">Global Reach</h3>
+                        <p>Expanded our horizons by securing enterprise clients across Europe and North America,
+                            delivering high-performance e-commerce platforms handling millions of users.</p>
+                    </div>
+                </div>
+                <!-- Timeline Item 3 -->
+                <div class="timeline-item-centered left" data-index="2">
+                    <div class="timeline-content-side left-side">
+                        <h3 class="timeline-title-centered">AI Native Agency</h3>
+                        <p>Transitioned into an AI-first development agency. We introduced intelligent automation
+                            workflows directly into our clients' business pipelines.</p>
+                    </div>
+                    <div class="timeline-center-column">
+                        <div class="timeline-line-horizontal"></div>
+                        <div class="timeline-dot-centered">
+                            <div class="timeline-dot-inner-centered"></div>
+                        </div>
+                    </div>
+                    <div class="timeline-content-side right-side"></div>
+                </div>
+                <!-- Timeline Item 4 -->
+                <div class="timeline-item-centered right" data-index="3">
+                    <div class="timeline-content-side left-side"></div>
+                    <div class="timeline-center-column">
+                        <div class="timeline-dot-centered">
+                            <div class="timeline-dot-inner-centered"></div>
+                        </div>
+                        <div class="timeline-line-horizontal"></div>
+                    </div>
+                    <div class="timeline-content-side right-side">
+                        <h3 class="timeline-title-centered">Cybersecurity Expansion</h3>
+                        <p>A dedicated team was established to harden all software ecosystems using zero-trust
+                            architecture, ensuring client data remains immutable.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-line-vertical"></div>
+                <div class="timeline-line-vertical-progress"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Full Footer -->
+    <footer class="footer">
+        <div class="footer-social-bar">
+            <a href="https://instagram.com/positiveway" target="_blank" rel="noopener">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                        d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                </svg>
+                Instagram
+            </a>
+            <a href="https://facebook.com/positiveway" target="_blank" rel="noopener">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                        d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                </svg>
+                Facebook
+            </a>
+            <a href="https://twitter.com/positiveway" target="_blank" rel="noopener">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                        d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z" />
+                </svg>
+                Twitter
+            </a>
+            <a href="https://linkedin.com/company/positiveway" target="_blank" rel="noopener">
+                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                        d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                </svg>
+                LinkedIn
+            </a>
+        </div>
+
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <a href="about.html">About</a>
+                    <a href="approach.html">Approach</a>
+                    <a href="works.html">Work</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Services</h4>
+                    <a href="services.html">Web Development</a>
+                    <a href="services.html">AI & Automation</a>
+                    <a href="services.html">Brand Design</a>
+                    <a href="services.html">Cybersecurity</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <a href="blog.html">Blog</a>
+                    <a href="templates.html">Templates</a>
+                    <a href="process.html">Process</a>
+                    <a href="faq.html">FAQs</a>
+                </div>
+                <div class="footer-column">
+                    <h4>Contact</h4>
+                    <a href="mailto:contact@positiveway.com">Email: contact@positiveway.com</a>
+                    <a href="tel:+919876543210">Phone: +91 98765 43210</a>
+                    <a href="https://wa.me/919876543210">WhatsApp</a>
+                    <p class="location">India - Working globally</p>
+                </div>
+            </div>
+
+            <div class="footer-logo">
+                <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M60 10L20 30L60 50L100 30L60 10Z" stroke="white" stroke-width="3" stroke-linecap="round"
+                        stroke-linejoin="round" opacity="0.3" />
+                    <path d="M20 70L60 90L100 70" stroke="white" stroke-width="3" stroke-linecap="round"
+                        stroke-linejoin="round" opacity="0.3" />
+                    <path d="M20 50L60 70L100 50" stroke="white" stroke-width="3" stroke-linecap="round"
+                        stroke-linejoin="round" opacity="0.3" />
+                </svg>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Positiveway Solutions. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="about.js"></script>
+    <script>
+        // Generate 3D Dots dynamically
+        const dotsContainer = document.getElementById('dotsContainer');
+        if (dotsContainer) {
+            for (let i = 0; i < 40; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'dot';
+                dot.style.left = Math.random() * 100 + '%';
+                dot.style.top = Math.random() * 100 + '%';
+                dot.style.transform = `translateZ(${Math.random() * 800 - 400}px)`;
+                dot.style.animationDelay = (Math.random() * 5) + 's';
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        // Fix Horizontal Scroll Logic
+        const hzScrollSpace = document.getElementById('hzScrollSpace');
+        const hzTrack = document.getElementById('hzTrack');
+
+        if (hzScrollSpace && hzTrack) {
+            // Function to handle the manual track layout calculations properly
+            const handleHzScroll = () => {
+                const spaceTop = hzScrollSpace.offsetTop;
+                const spaceHeight = hzScrollSpace.offsetHeight;
+                const currentScroll = window.scrollY;
+                const windowHeight = window.innerHeight;
+
+                // Active range: Between when the tracker hits the top, and before it un-sticks 
+                if (currentScroll >= spaceTop && currentScroll <= (spaceTop + spaceHeight - windowHeight)) {
+                    let progress = (currentScroll - spaceTop) / (spaceHeight - windowHeight);
+                    // Prevent overshooting
+                    progress = Math.max(0, Math.min(progress, 1));
+
+                    // The total distance we can move the track is (Total Track Width - Viewport Width + Padding)
+                    const maxTranslate = hzTrack.scrollWidth - window.innerWidth;
+                    hzTrack.style.transform = `translateX(${-progress * maxTranslate}px)`;
+                } else if (currentScroll < spaceTop) {
+                    hzTrack.style.transform = `translateX(0px)`;
+                } else {
+                    const maxTranslate = hzTrack.scrollWidth - window.innerWidth;
+                    hzTrack.style.transform = `translateX(${-maxTranslate}px)`;
+                }
+            };
+
+            window.addEventListener('scroll', handleHzScroll);
+            window.addEventListener('resize', handleHzScroll); // Handle resize updates
+            handleHzScroll(); // Initial call
+        }
+    </script>
+</body>
+
+</html>
